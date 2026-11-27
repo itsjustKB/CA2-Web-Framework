@@ -1,5 +1,6 @@
 namespace WorkshopRegistrationCA2.Models;
 
+// Creating the class (The Blueprint)
 public class WorkshopRegistration
 {
     // These Properties store user's information
