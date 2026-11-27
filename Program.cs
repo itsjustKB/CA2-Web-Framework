@@ -25,3 +25,5 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 app.Run();
+
+// Program.cs - Starts the application and configures services
