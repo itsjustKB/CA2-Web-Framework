@@ -17,6 +17,7 @@ public class WorkshopRegistration
         bool requiresLaptop,
         string location)
     {
+        // Assigning the info received by the constuctor to the object's properties
         Name = name;
         Age = age;
         Workshop = workshop;
