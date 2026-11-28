@@ -61,5 +61,13 @@
                 @onclick="Register">
             Register for WorkShop
         </button>
+        
+        @* Displays a error banner when an error message exists *@
+        @if (!string.IsNullOrWhiteSpace(errorMessage))
+        {
+            <div class="alert alert-danger mt-3">
+                @errorMessage
+            </div>
+        }
     </div>
 </div>
