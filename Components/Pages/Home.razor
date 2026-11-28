@@ -90,19 +90,24 @@
 
 @* This command block temporarily information entered by the user *@
 @code {
+    // Variables connected to the form fields.
     private string name = "";
     private int age = "";
     private string workshop = "";
     private bool requiresLaptop;
     private string location = "";
+
+    // Stores messages and the completed registration.
     private string errorMessage = "";
     private WorkshopRegistration? registration;
 
+    // Runs when the Register button is clicked.
     private void Register()
     {
         errorMessage = "";
         registration = null;
 
+        // Check that required information has been entered.
         if (string.IsNullOrWhiteSpace(name))
         {
             errorMessage = "Please enter your name.";
@@ -124,6 +129,7 @@
             return;
         }
 
+        // Create a new registration object.
         registration = new WorkshopRegistration(
             name.Trim(),
             age,
