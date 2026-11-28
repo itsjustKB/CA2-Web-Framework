@@ -43,10 +43,16 @@
             <input type="checkbox" 
                    class="form-check-input" 
                    @bind="requiresLaptop"/>
-
             <label class="form-check-label">
                 I require a laptop
             </label>       
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">WorkShop Location</label>
+            <input class="form-control" 
+                   @bind="location" 
+                   placeholder="Enter your location e.g Dublin"
         </div>
     </div>
 </div>
