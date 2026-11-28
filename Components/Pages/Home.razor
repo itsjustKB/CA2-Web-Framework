@@ -73,10 +73,8 @@
         @* Dispalys the current info that the user applied into the registration form *@
         @if (registration != null)
         {
-            <div class="alert alert-success mt-4">
-
+         <div class="alert alert-success mt-4">
                 <h3>Registration Successful!</h3>
-
                 <p><strong>Name:</strong> @registration.Name</p>
                 <p><strong>Age:</strong> @registration.Age</p>
                 <p><strong>Workshop:</strong> @registration.Workshop</p>
@@ -85,5 +83,17 @@
                     @(registration.RequiresLaptop ? "Yes" : "No")
                 </p>
                 <p><strong>Location:</strong> @registration.Location</p>
+            </div>   
+        }  
     </div>
 </div>
+
+@* This command block temporarily information entered by the user *@
+@code {
+    private string name = "";
+    private int age = "";
+    private string workshop = "";
+    private bool requiresLaptop;
+    private string location = "";
+    private string errorMessage = "";
+}
