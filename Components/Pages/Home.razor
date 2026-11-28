@@ -122,6 +122,14 @@
         {
             errorMessage = "Please enter a workshop location.";
             return;
-        }  
+        }
+
+        registration = new WorkshopRegistration(
+            name.Trim(),
+            age,
+            workshop,
+            requiresLaptop,
+            location.Trim()
+        ); 
     }
 }
