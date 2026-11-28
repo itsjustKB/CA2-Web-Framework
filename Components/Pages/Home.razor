@@ -57,7 +57,7 @@
 
         <button type="button" 
                 class="btn btn-primary"
-                 @*  *@
+                 @* This connects the button to our csharp method called Register(). *@
                 @onclick="Register">
             Register for WorkShop
         </button>
@@ -96,4 +96,32 @@
     private bool requiresLaptop;
     private string location = "";
     private string errorMessage = "";
+    private WorkshopRegistration? registration;
+
+    private void Register()
+    {
+        errorMessage = "";
+        registration = null;
+
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            errorMessage = "Please enter your name.";
+            return;
+        }
+        if (age < 1 || age > 120)
+        {
+            errorMessage = "Please enter a valid age between 1 and 120.";
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(workshop))
+        {
+            errorMessage = "Please select a workshop.";
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(location))
+        {
+            errorMessage = "Please enter a workshop location.";
+            return;
+        }  
+    }
 }
