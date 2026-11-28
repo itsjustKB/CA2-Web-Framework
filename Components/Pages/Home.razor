@@ -69,5 +69,21 @@
                 @errorMessage
             </div>
         }
+
+        @* Dispalys the current info that the user applied into the registration form *@
+        @if (registration != null)
+        {
+            <div class="alert alert-success mt-4">
+
+                <h3>Registration Successful!</h3>
+
+                <p><strong>Name:</strong> @registration.Name</p>
+                <p><strong>Age:</strong> @registration.Age</p>
+                <p><strong>Workshop:</strong> @registration.Workshop</p>
+                <p>
+                    <strong>Requires laptop:</strong>
+                    @(registration.RequiresLaptop ? "Yes" : "No")
+                </p>
+                <p><strong>Location:</strong> @registration.Location</p>
     </div>
 </div>
