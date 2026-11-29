@@ -52,12 +52,12 @@
             <label class="form-label">WorkShop Location</label>
             <input class="form-control" 
                    @bind="location" 
-                   placeholder="Enter your location e.g Dublin"
+                   placeholder="Enter your location e.g Dublin"/>
         </div>
 
+        @* This connects the button to our csharp method called Register(). *@
         <button type="button" 
                 class="btn btn-primary"
-                 @* This connects the button to our csharp method called Register(). *@
                 @onclick="Register">
             Register for WorkShop
         </button>
@@ -88,11 +88,11 @@
     </div>
 </div>
 
-@* This command block temporarily information entered by the user *@
+@* This command block temporarily stores information entered by the user *@
 @code {
     // Variables connected to the form fields.
     private string name = "";
-    private int age = "";
+    private int age;
     private string workshop = "";
     private bool requiresLaptop;
     private string location = "";
@@ -107,7 +107,7 @@
         errorMessage = "";
         registration = null;
 
-        // Check that required information has been entered.
+        // Checks that required information has been entered.
         if (string.IsNullOrWhiteSpace(name))
         {
             errorMessage = "Please enter your name.";
@@ -129,7 +129,7 @@
             return;
         }
 
-        // Create a new registration object.
+        // Creates a new registration object.
         registration = new WorkshopRegistration(
             name.Trim(),
             age,
