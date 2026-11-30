@@ -6,7 +6,7 @@ namespace WorkshopRegistrationCA2.Services;
 // Creating the class (The Blueprint)
 public class WeatherService
 {
-    // HttpClient - used to send a HTTP request to an external source (website&API's)
+      // HttpClient - used to send a HTTP request to an external source (website&API's)
     private readonly HttpClient _httpClient;
 
     // Constructor: receives the HttpClient used to contact the APIs.
@@ -32,6 +32,35 @@ public class WeatherService
         if (place == null)
         {
             return null;
-        }                    
+        }
+
+        // Second API request: retrieve weather using the coordinates
+        string weatherUrl = "https://api.open-meteo.com/v1/forecast" + 
+            $"?latitude={place.latitude}" +
+            $"?logitude={place.latitude}" +  
+            "&current=temperature_2m,weather_code" + 
+            "&timezone=auto";       
+
+        var weatherResponse =  
+            await _httpClient.GetFromJsonAsync<WeatherResponse>(weatherUrl);      
+
+        if (weatherResponse?.Current == null)
+        {
+           return null; 
+        }
+
+        // Create an object containing the weather information.
+        return new WeatherInfo
+        {
+            Location = place.Name, 
+            Temperature = weatherResponse.Current.Temperature, 
+            Description = GetWeatherDescription( 
+                weatherResponse.Current.WeatherCode 
+            )
+        };
     }
+ 
 }
+ 
+        
+    
