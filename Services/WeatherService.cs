@@ -38,8 +38,8 @@ public class WeatherService
 
         // Second API request: retrieve weather using the coordinates
         string weatherUrl = "https://api.open-meteo.com/v1/forecast" + 
-            $"?latitude={place.latitude}" +
-            $"?logitude={place.latitude}" +  
+            $"?latitude={place.Latitude}" +
+            $"?logitude={place.Latitude}" +  
             "&current=temperature_2m,weather_code" + 
             "&timezone=auto";       
 
