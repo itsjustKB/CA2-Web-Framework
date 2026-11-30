@@ -80,6 +80,19 @@ public class WeatherService
         };
     }
 }
+
+// Represents the response from the geocoding API.
+public class GeocodingResponse
+{
+    public List<GeocodingResults>? Results { get; set; }
+}
+
+public class GeocodingResults
+{
+    public string Name { get; set; } = "";
+    public double latitude { get; set; }
+    public double logitude { get; set; }
+}
  
         
     
