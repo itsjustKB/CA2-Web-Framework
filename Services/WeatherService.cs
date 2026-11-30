@@ -1,6 +1,7 @@
 using System.Net.Http.Json;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
+using Microsoft.Extensions.FileSystemGlobbing.Internal.PathSegments;
 
 namespace WorkshopRegistrationCA2.Services;
 
@@ -86,13 +87,31 @@ public class GeocodingResponse
 {
     public List<GeocodingResults>? Results { get; set; }
 }
-
+// These Properties store the information retrived from the API 
 public class GeocodingResults
 {
     public string Name { get; set; } = "";
-    public double latitude { get; set; }
-    public double logitude { get; set; }
+    public double Latitude { get; set; }
+    public double Logitude { get; set; }
 }
- 
-        
-    
+
+// Represents the response from the forecast API.
+public class WeatherResponse
+{
+    public CurrentWeather? Current { get; set; } 
+}
+public class CurrentWeather
+{
+    [JsonPropertyName("tempercure_2m")]
+    public double Temperature { get; set; }
+    [JsonPropertyName("weather_code")]
+    public int WeatherCode { get; set; }
+}
+
+// This is the weather information that will display on the webpage.
+public class WeatherInfo
+{
+    public string Location { get; set; } = "";
+    public double Temperature { get; set; }
+    public string Description { get; set; } = "";
+}
