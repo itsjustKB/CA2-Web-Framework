@@ -40,7 +40,7 @@ public class WeatherService
         // Second API request: retrieve weather using the coordinates
         string weatherUrl = "https://api.open-meteo.com/v1/forecast" + 
             $"?latitude={place.Latitude}" +
-            $"?logitude={place.Latitude}" +  
+            $"?logitude={place.Longitude}" +  
             "&current=temperature_2m,weather_code" + 
             "&timezone=auto";       
 
@@ -93,7 +93,7 @@ public class GeocodingResults
 {
     public string Name { get; set; } = "";
     public double Latitude { get; set; }
-    public double Logitude { get; set; }
+    public double Longitude { get; set; }
 }
 
 // Represents the response from the forecast API.
@@ -103,7 +103,7 @@ public class WeatherResponse
 }
 public class CurrentWeather
 {
-    [JsonPropertyName("tempercure_2m")]
+    [JsonPropertyName("temperatcure_2m")]
     public double Temperature { get; set; }
     [JsonPropertyName("weather_code")]
     public int WeatherCode { get; set; }
