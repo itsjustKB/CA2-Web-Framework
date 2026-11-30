@@ -1,10 +1,14 @@
 using WorkshopRegistrationCA2.Components;
+using WorkshopRegistrationCA2.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+// Register the weather API service.
+builder.Services.AddHttpClient<WeatherService>();
 
 var app = builder.Build();
 
