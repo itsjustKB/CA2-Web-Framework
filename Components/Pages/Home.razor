@@ -1,5 +1,7 @@
 @page "/"
 @using WorkshopRegistrationCA2.Models
+@using WorkshopRegistrationCA2.Services
+@inject WeatherService WeatherService
 @* Home.razor - this will be our registration page *@
 
 <PageTitle>WorkShop Registration</PageTitle>
@@ -84,7 +86,46 @@
                 </p>
                 <p><strong>Location:</strong> @registration.Location</p>
             </div>   
-        }  
+        }
+
+        @if (isLoadingWeather)
+        {
+            <div class="alert alert-info mt-3">
+                Retrieving weather information...
+            </div>
+        }
+
+        @if (weatherInfo != null)
+        {
+            <div class="alert alert-info mt-3">
+
+                <h4>Workshop Weather Information</h4>
+
+                <p><strong>Location:</strong> @weatherInfo.Location</p>
+
+                <p>
+                    <strong>Temperature:</strong>
+                    @weatherInfo.Temperature °C
+                </p>
+
+                <p>
+                    <strong>Conditions:</strong>
+                    @weatherInfo.Description
+                </p>
+
+                <p>
+                    <small>Weather information provided by Open-Meteo.</small>
+                </p>
+
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(weatherError))
+        {
+            <div class="alert alert-warning mt-3">
+                @weatherError
+            </div>
+        }
     </div>
 </div>
 
@@ -101,8 +142,15 @@
     private string errorMessage = "";
     private WorkshopRegistration? registration;
 
+    // Stores information received from the API
+    private WeatherInfo? weatherInfo;
+
+    private string weatherError = "";
+
+    private bool isLoadingWeather = false;
+
     // Runs when the Register button is clicked.
-    private void Register()
+    private async Task Register()
     {
         errorMessage = "";
         registration = null;
@@ -136,6 +184,40 @@
             workshop,
             requiresLaptop,
             location.Trim()
+
+            // Reset the weather information.
+weatherInfo = null;
+weatherError = "";
+
+// Show the loading message.
+isLoadingWeather = true;
+
+try
+{
+    // Request weather information from Open-Meteo.
+    weatherInfo = await WeatherService.GetCurrentWeatherAsync(
+        location.Trim()
+    );
+
+    if (weatherInfo == null)
+    {
+        weatherError = "We couldn't find weather information for that location.";
+    }
+    
+    }
+    catch (HttpRequestException)
+    {
+        weatherError = "Unable to contact the weather service. Please try again.";
+    }
+    catch (System.Text.Json.JsonException)
+    {
+        weatherError = "The weather service returned an unexpected response.";
+    }
+    finally
+    {
+        // Stop displaying the loading message.
+        isLoadingWeather = false;
+    }
         ); 
     }
 }

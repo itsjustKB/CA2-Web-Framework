@@ -2,6 +2,7 @@ using System.Net.Http.Json;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.FileSystemGlobbing.Internal.PathSegments;
+// WeatherServices - works in tandem with the location the user enters in the registration form (Home.razor).
 
 namespace WorkshopRegistrationCA2.Services;
 
