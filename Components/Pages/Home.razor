@@ -98,25 +98,19 @@
         @if (weatherInfo != null)
         {
             <div class="alert alert-info mt-3">
-
                 <h4>Workshop Weather Information</h4>
-
                 <p><strong>Location:</strong> @weatherInfo.Location</p>
-
                 <p>
                     <strong>Temperature:</strong>
                     @weatherInfo.Temperature °C
                 </p>
-
                 <p>
                     <strong>Conditions:</strong>
                     @weatherInfo.Description
                 </p>
-
                 <p>
                     <small>Weather information provided by Open-Meteo.</small>
                 </p>
-
             </div>
         }
 
@@ -184,40 +178,39 @@
             workshop,
             requiresLaptop,
             location.Trim()
+        );
 
-            // Reset the weather information.
-weatherInfo = null;
-weatherError = "";
+        // Reset the weather information.
+        weatherInfo = null;
+        weatherError = "";
 
-// Show the loading message.
-isLoadingWeather = true;
+        // Show the loading message.
+        isLoadingWeather = true;
 
-try
-{
-    // Request weather information from Open-Meteo.
-    weatherInfo = await WeatherService.GetCurrentWeatherAsync(
-        location.Trim()
-    );
+        try
+        {
+            // Request weather information from Open-Meteo.
+            weatherInfo = await WeatherService.GetCurrentWeatherAsync(
+                location.Trim()
+            );
 
-    if (weatherInfo == null)
-    {
-        weatherError = "We couldn't find weather information for that location.";
-    }
-    
-    }
-    catch (HttpRequestException)
-    {
-        weatherError = "Unable to contact the weather service. Please try again.";
-    }
-    catch (System.Text.Json.JsonException)
-    {
-        weatherError = "The weather service returned an unexpected response.";
-    }
-    finally
-    {
-        // Stop displaying the loading message.
-        isLoadingWeather = false;
-    }
-        ); 
+            if (weatherInfo == null)
+            {
+                weatherError = "We couldn't find weather information for that location.";
+            }
+        }
+        catch (HttpRequestException)
+        {
+            weatherError = "Unable to contact the weather service. Please try again.";
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            weatherError = "The weather service returned an unexpected response.";
+        }
+        finally
+        {
+            // Stop displaying the loading message.
+            isLoadingWeather = false;
+        }
     }
 }
