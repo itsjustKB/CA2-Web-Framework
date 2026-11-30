@@ -14,4 +14,9 @@ public class WeatherService
     {
         _httpClient = httpClient;
     }
+
+    public async Task<WeatherInfo?> GetWeatherAsync(string city)
+    {
+        
+    }
 }
