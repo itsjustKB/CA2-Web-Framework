@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 
 namespace WorkshopRegistrationCA2.Services;
@@ -59,7 +60,25 @@ public class WeatherService
             )
         };
     }
- 
+
+     // Converts the weather code into readable text.
+    private static string GetWeatherDescription(int code)
+    {
+        return code switch
+        {
+            0 => "Clear sky", 
+            1 => "Mainly clear", 
+            2 => "Partly cloudy", 
+            3 => "Overcast", 
+            45 or 48 => "Foggy", 
+            51 or 53 or 55 => "Drizzle", 
+            61 or 63 or 65 => "Rain", 
+            71 or 73 or 75 => "Snow", 
+            80 or 81 or 82 => "Rain showers", 
+            95 or 96 or 99 => "Thunderstorm", 
+            _ => "Weather condition unavailable" 
+        };
+    }
 }
  
         
