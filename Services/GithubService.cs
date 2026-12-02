@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace WorkshopRegistrationCA2.Services;
 
 // Creating the class (The Blueprint)
-public class GithubService
+public class GitHubService
 {
     private readonly HttpClient _httpClient; 
 
@@ -41,8 +41,9 @@ public class GithubService
         return response?.Items ?? new List<GitHubRepository>();    
     }
 }
+
 // Represents GitHub's search response.
-public class GitHubResponse
+public class GitHubSearchResponse
 {
     [JsonPropertyName("items")]
     public List<GitHubRepository>? Items { get; set; }

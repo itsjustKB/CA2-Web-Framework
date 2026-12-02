@@ -2,6 +2,7 @@
 @using WorkshopRegistrationCA2.Models
 @using WorkshopRegistrationCA2.Services
 @inject WeatherService WeatherService
+@inject GitHubService GitHubService
 @* Home.razor - this will be our registration page *@
 
 <PageTitle>WorkShop Registration</PageTitle>
@@ -120,6 +121,51 @@
                 @weatherError
             </div>
         }
+
+        @if (isLoadingGitHub)
+        {
+            <div class="alert-info mt-3">
+                Searching Github for relevant coding projects..
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(githubError))
+        {
+            <div class="alert alert-warning mt-3">
+                @githubError
+            </div>
+        }
+
+        @if (repositories.Count > 0)
+        {
+            <div class="pard p-3 mt-4 shadow-sm">
+                <h3>Recommended Coding Projects</h3>
+                <p>
+                    These public Github repositories are related
+                    to you selected workshop
+                </p>
+
+                @foreach (var repo in repositories)
+                {
+                    <div class="border rounded p-3 mb-3">
+                        <h5>
+                            <a href="@repo.HtmlUrl" 
+                               target="_blank" 
+                               rel="noopener noreferrer">
+                                @repo.FullName
+                            </a>
+                        </h5>
+                        <p>
+                            @(repo.Description ?? "No description available.")
+                        </p>
+
+                        <p>
+                            <strong>Stars:</strong> @repo.Stars
+                        </p>
+                    </div>
+                }
+            </div>
+        }
     </div>
 </div>
 
@@ -142,12 +188,19 @@
     private string weatherError = "";
 
     private bool isLoadingWeather = false;
+    private List<GitHubRepository> repositories = new();
+    private string githubError = "";
+    private bool isLoadingGitHub = false;
 
     // Runs when the Register button is clicked.
     private async Task Register()
     {
         errorMessage = "";
         registration = null;
+
+        // Reset previous GitHub results.
+        repositories.Clear();
+        githubError = "";
 
         // Checks that required information has been entered.
         if (string.IsNullOrWhiteSpace(name))
@@ -211,6 +264,32 @@
         {
             // Stop displaying the loading message.
             isLoadingWeather = false;
+        }
+
+        isLoadingGitHub = true;
+
+        try
+        {
+            repositories = await GitHubService.SearchRepositoriesAsync(
+                 workshop
+            );
+
+            if (repositories.Count == 0)
+            {
+                githubError = "No coding projects were found for this workshop.";
+            }
+        }
+        catch (HttpRequestException)
+        {
+            githubError = "Unable to retrieve coding projects from GitHub. Please try again.";
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            githubError = "GitHub returned an unexpected response.";
+        }
+        finally
+        {
+            isLoadingGitHub = false;
         }
     }
 }

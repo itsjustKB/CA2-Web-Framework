@@ -1,5 +1,6 @@
 using WorkshopRegistrationCA2.Components;
 using WorkshopRegistrationCA2.Services;
+using System.Net.Http.Headers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,8 +8,22 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// Register the weather API service.
+// Registers the weather API service.
 builder.Services.AddHttpClient<WeatherService>();
+
+// Registers the github API service
+builder.Services.AddHttpClient<GitHubService>(client =>
+{
+    client.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "WorkshopRegistrationCA2"
+    );
+
+    client.DefaultRequestHeaders.Accept.Add(
+        new MediaTypeWithQualityHeaderValue(
+            "application/vnd.github+json"
+        )
+    );
+});
 
 var app = builder.Build();
 
