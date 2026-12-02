@@ -41,3 +41,24 @@ public class GithubService
         return response?.Items ?? new List<GitHubRepository>();    
     }
 }
+// Represents GitHub's search response.
+public class GitHubResponse
+{
+    [JsonPropertyName("items")]
+    public List<GitHubRepository>? Items { get; set; }
+}
+// Represents one repository returned by GitHub.
+public class GitHubRepository
+{
+    [JsonPropertyName("full_name")]
+    public string FullName { get; set; } = "";
+
+    [JsonPropertyName("html_url")]
+    public string HtmlUrl { get; set; } = "";
+
+    [JsonPropertyName("description")]
+    public string? Description { get; set; }
+
+    [JsonPropertyName("stargazers_count")]
+    public int Stars { get; set; } 
+}
