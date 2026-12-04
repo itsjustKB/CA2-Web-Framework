@@ -84,3 +84,16 @@ C:\Users\User\WorkshopRegistrationCA2\obj\Debug\net10.0\refint\WorkshopRegistrat
 C:\Users\User\WorkshopRegistrationCA2\obj\Debug\net10.0\WorkshopRegistrationCA2.pdb
 C:\Users\User\WorkshopRegistrationCA2\obj\Debug\net10.0\WorkshopRegistrationCA2.genruntimeconfig.cache
 C:\Users\User\WorkshopRegistrationCA2\obj\Debug\net10.0\ref\WorkshopRegistrationCA2.dll
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\obj\project.assets.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\obj\WorkshopRegistrationCA2.Tests.csproj.nuget.dgspec.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\bin\Debug\net10.0\appsettings.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\bin\Debug\net10.0\WorkshopRegistrationCA2.deps.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\bin\Debug\net10.0\WorkshopRegistrationCA2.runtimeconfig.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\bin\Debug\net10.0\WorkshopRegistrationCA2.staticwebassets.endpoints.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\bin\Debug\net10.0\WorkshopRegistrationCA2.staticwebassets.runtime.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests.deps.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests.runtimeconfig.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\obj\project.assets.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\obj\WorkshopRegistrationCA2.Tests.csproj.nuget.dgspec.json
+C:\Users\User\WorkshopRegistrationCA2\bin\Debug\net10.0\WorkshopRegistrationCA2.Tests\obj\Debug\net10.0\WorkshopRegistrationCA2.Tests.sourcelink.json

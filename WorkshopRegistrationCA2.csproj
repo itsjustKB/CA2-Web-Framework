@@ -7,6 +7,10 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="WorkshopRegistrationCA2.Tests\**\*.cs" />
+  </ItemGroup>
+
 </Project>
 
 <!-- .csproj - Contains project configuration and dependencies -->
